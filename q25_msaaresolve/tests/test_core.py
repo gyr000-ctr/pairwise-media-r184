@@ -33,7 +33,7 @@ def perf():
 
 
 CASES = [
-    ("等权平均", lambda: close(pkg.resolve(two_samples())[0], (0.5, 0.0, 0.5, 1.0))),
+    ("等权平均", lambda: close(pkg.resolve(two_samples())[0], (0.5, 0.0, 0.5, 1.0)) and close(pkg.resolve([list(reversed(two_samples()[0]))])[0], (0.5, 0.0, 0.5, 1.0))),
     ("最近深度优先", lambda: close(pkg.resolve([[(1.0, 0.0, 0.0, 1.0, 1.0, 1.0), (0.0, 1.0, 0.0, 1.0, 2.0, 1.0)]])[0], (1.0, 0.0, 0.0, 1.0))),
     ("零覆盖透明", lambda: pkg.resolve([[(1.0, 1.0, 1.0, 1.0, 1.0, 0.0)]])[0] == (0.0, 0.0, 0.0, 0.0)),
     ("按覆盖加权", lambda: close(pkg.resolve([[(1.0, 1.0, 1.0, 1.0, 1.0, 0.25), (0.0, 0.0, 0.0, 1.0, 1.0, 0.75)]])[0], (0.25, 0.25, 0.25, 1.0))),
