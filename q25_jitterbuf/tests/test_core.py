@@ -33,7 +33,7 @@ CASES = [
     ("迟到包丢弃", lambda: (lambda b: (b.push(1, 0.0), b.pop(1), b.push(1, 0.0))[2])(mk()) is False),
     ("容量拒收", lambda: (lambda b: (b.push(1, 0.0), b.push(2, 0.0), b.push(3, 0.0))[2])(mk(2)) is False),
     ("最大深度", lambda: out_of_order().stats()["max_depth"] == 3),
-    ("收包计数", lambda: (lambda b: (b.push(1, 0.0), b.push(2, 0.0), b.pop(2), b.stats()))(mk()) == (True, True, 1, {"received": 2, "accepted": 2, "delivered": 1, "dropped_dup": 0, "dropped_late": 0, "dropped_overflow": 0, "reordered": 0, "max_depth": 2})),
+    ("收包计数", lambda: (lambda b: (b.push(1, 0.0), b.push(2, 0.0), b.push(2, 0.0), b.pop(2), b.stats()))(mk()) == (True, True, False, 1, {"received": 3, "accepted": 2, "delivered": 1, "dropped_dup": 1, "dropped_late": 0, "dropped_overflow": 0, "reordered": 0, "max_depth": 2})),
     ("空洞合并", lambda: (lambda b: (b.push(1, 0.0), b.push(5, 0.0), b.gaps()))(mk())[2] == [(2, 4)] and (lambda b: (b.push(1, 0.0), b.push(2, 0.0), b.push(4, 0.0), b.gaps()))(mk())[3] == [(3, 3)]),
     ("刷新后空洞起点", lambda: (lambda b: (b.push(1, 0.0), b.pop(1), b.push(4, 0.0), b.gaps()))(mk())[3] == [(2, 3)]),
     ("大跳刷新", lambda: (lambda b: (b.push(1, 0.0), b.push(2, 0.0), b.push(3, 0.0), b.flush_until(2), b.pop(3)))(mk()) == (True, True, True, 2, 3)),
